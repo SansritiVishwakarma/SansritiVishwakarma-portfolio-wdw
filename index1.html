@@ -1,0 +1,137 @@
+<!-- index.html
+     Multi-page Student Portfolio - Home Page
+     Comments: This file contains the Home page layout and embedded CSS.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Portfolio - Home</title>
+
+  <style>
+    /* Basic reset */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* NAV + common header styles (used across pages) */
+    header {
+      background: linear-gradient(90deg, #0a64a4, #3aa0d6);
+      color: white;
+      padding: 14px 20px;
+    }
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 700; font-size: 1.25rem; }
+    nav ul { list-style: none; display: flex; gap: 12px; }
+    nav a {
+      color: white; text-decoration: none; padding: 8px 12px; border-radius: 6px;
+      font-weight: 600;
+    }
+    nav a:hover { background: rgba(255,255,255,0.15); }
+
+    /* hero */
+    .hero {
+      padding: 40px 0;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero .left { flex: 1; }
+    .hero h1 { font-size: 2rem; margin-bottom: 10px; color: #04293a; }
+    .hero p { line-height: 1.5; color: #244a5a; }
+
+    /* a small floated box example (to satisfy float requirement) */
+    .float-box {
+      float: right;
+      width: 220px;
+      margin-left: 18px;
+      border: 2px solid #3aa0d6;
+      padding: 10px;
+      background: #eaf6fb;
+      border-radius: 8px;
+    }
+
+    /* footer */
+    footer {
+      margin-top: 48px;
+      padding: 18px 0;
+      text-align: center;
+      color: #666;
+      border-top: 1px solid #eee;
+    }
+
+    /* Utility */
+    .btn {
+      display:inline-block;
+      background:#0a64a4;
+      color:white; padding:10px 14px; border-radius:8px; text-decoration:none;
+      font-weight:600;
+    }
+
+    /* Clear floats when needed */
+    .clearfix::after { content:""; display:block; clear:both; }
+
+    @media (max-width:700px) {
+      .hero { flex-direction: column; }
+      .float-box { float:none; width:100%; margin: 10px 0; }
+      nav ul { gap: 6px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">Sansriti Vishwakarma</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero clearfix">
+      <div class="left">
+        <h1>Hi, I'm Sansriti — a Student & Aspiring Web Developer</h1>
+        <p>I create clean, responsive web pages and enjoy turning ideas into working sites.
+           I like HTML, CSS, and building small projects to learn more every day.
+           This portfolio demonstrates structure, layout with float and flexbox, and a contact form.</p>
+
+        <p><a href="skills.html" class="btn">See my skills & projects</a></p>
+      </div>
+
+      <aside class="float-box" aria-hidden="false">
+        <strong>Quick Info</strong>
+        <p>Course: Diploma / B.Tech (example)</p>
+        <p>Location: India</p>
+      </aside>
+    </section>
+
+    <section>
+      <h2 style="margin: 24px 0 10px;">Featured Project</h2>
+      <div style="border:1px solid #e2eef6; padding:14px; border-radius:8px;">
+        <p><strong>Student Gallery</strong> — a small CSS/HTML gallery built to showcase images and responsive layout.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© <span id="year"></span> Shreya Vishwakarma — Student Portfolio</p>
+    </footer>
+  </main>
+
+  <script>
+    // small JS only for date in footer (optional)
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
